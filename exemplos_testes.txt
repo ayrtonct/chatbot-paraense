@@ -1,0 +1,43 @@
+# Exemplos de Teste e Interações Esperadas
+
+Abaixo listamos algumas interações de teste que verificam as lógicas, as detecções ortográficas, tratamento de palavras-chave e a ordem de prioridades estipulada no motor de regras.
+
+---
+## Teste 1: Solicitação de Significado (Prioridade Alta)
+- **Input:** o que significa pai d'égua
+- **Processamento:** Remove acentos (pai degua), identifica padrão "o que significa", busca na base de conhecimento.
+- **Output Esperado:** "Ah, tu queres saber sobre 'Pai d'égua'?... Algo excelente, muito bom..."
+
+## Teste 2: Expressão em contexto, variação ortográfica (Prioridade Média)
+- **Input:** éguah
+- **Processamento:** Converte para minúsculas, remove 'h' se implementado nas variações (egua, eguah), entende que usou a expressão.
+- **Output Esperado:** "Égua, né? Nós paraenses usamos isso pra tudo, é a nossa vírgula sonora!"
+
+## Teste 3: Outra variação ortográfica com texto solto
+- **Input:** egua rapaz
+- **Processamento:** "egua rapaz" processado, acha a variação de égua.
+- **Output Esperado:** "Égua, né? Nós paraenses usamos isso pra tudo..."
+
+## Teste 4: Gíria contextual e sinônimos
+- **Input:** tô brocado
+- **Processamento:** Identifica a variação "brocado", que tem roteamento específico no código.
+- **Output Esperado:** "Tá brocado, é? Arreda lá no Ver-o-Peso que tem peixe frito com açaí esperando por ti!"
+
+## Teste 5: Turismo
+- **Input:** o que visitar no Pará
+- **Processamento:** Remove acentos, identifica intenção "turismo" baseada nas palavras "visitar".
+- **Output Esperado:** (Uma das frases aleatórias de turismo listadas em respostas.py, como "Rapaz, o Pará tem lugar que não acaba mais! Tu tens que conhecer a Estação das Docas...")
+
+## Teste 6: Intenção Cultural específica
+- **Input:** isso é reimoso?
+- **Processamento:** Identifica a expressão regional "reimoso".
+- **Output Esperado:** "Égua, muito cuidado com comida remosa, especialmente se tu tens alguma ferida..."
+
+## Teste 7: Acionamento do Fallback (Palavras sem regras mapeadas)
+- **Input:** o palmeiras tem mundial
+- **Processamento:** Texto não possui nenhuma palavra-chave ou padrão regex de saudação, comida, turismo ou expressão local.
+- **Output Esperado:** (Aleatório do Fallback) "Rapaz, essa eu não saquei não. Fala de outro jeito que talvez eu entenda." ou "Eita, acho que tu falaste grego agora."
+
+## Teste 8: Encerramento
+- **Input:** sair
+- **Output Esperado:** Encerra a execução do terminal, exibindo mensagem de despedida e logando o evento.

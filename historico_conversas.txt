@@ -1,0 +1,9 @@
+[2026-05-14 00:05:12] USER: quero saber sobre melhores pontos turisticos para ir 
+[2026-05-14 00:05:12] BOT: Bateu na trave essa! Não conheço muito sobre isso, foca na nossa cultura paraense que eu respondo.
+--------------------------------------------------
+[2026-05-14 00:06:07] USER: sair
+[2026-05-14 00:06:07] BOT: Falou, maninho! Volte sempre e não esquece de tomar teu açaí.
+--------------------------------------------------
+[2026-05-14 00:06:17] USER: o que eh acai
+[2026-05-14 00:06:17] BOT: Eita, falou de comida é comigo mesmo! Aqui a gente tem o Tacacá pra tomar no fim da tarde, o Vatapá paraense, a Maniçoba que demora 7 dias pra cozinhar, e claro, o nosso Açaí puro com peixe frito. Tu é doido, é bom demais!
+--------------------------------------------------
