@@ -10,7 +10,7 @@ PADROES_INTENCOES = {
     "despedida": r"\b(tchau|falou|ate mais|ate logo|fui|vou indo)\b",
     "fome": r"\b(fome|comer|brocado|brocada|comida)\b",
     "comida_tipica": r"\b(tacaca|acai|vatapa|manicoba|tucupi|jambu|peixe frito)\b",
-    "turismo": r"\b(visitar|conhecer|turismo|passear|lugar|lugares|praia|museu|estacao das docas|ver o peso)\b",
+    "turismo": r"\b(turista|turistas|turistico|turistica|visitar|conhecer|turismo|passear|lugar|lugares|praia|museu|estacao das docas|ver o peso)\b",
     "clima": r"\b(clima|tempo|quente|calor|sol|chuva|chovendo|toro)\b",
     "agradecimento": r"\b(obrigado|obrigada|valeu|agradecido)\b"
 }
