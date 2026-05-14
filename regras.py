@@ -5,6 +5,7 @@ from fallback import obter_resposta_fallback
 
 # Padrões Regex para identificar intenções gerais
 PADROES_INTENCOES = {
+    "costumes": r"\b(costume|costumes|habito|habitos|tradicao|tradicoes|cultura|cultural|culturais)\b",
     "saudacao": r"\b(oi|ola|e ai|fala|tudo bem|bom dia|boa tarde|boa noite|opa)\b",
     "despedida": r"\b(tchau|falou|ate mais|ate logo|fui|vou indo)\b",
     "fome": r"\b(fome|comer|brocado|brocada|comida)\b",
