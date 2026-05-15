@@ -33,6 +33,12 @@ RESPOSTAS = {
         "Tá quente que só a gota serena! Mas relaxa que no fim da tarde, por volta das 16h, sempre cai aquele toró (chuva forte) pra refrescar um pouco.",
         "O clima aqui é quente e úmido. Se tu fores sair, leva o guarda-chuva e uma garrafa de água gelada, porque o calor não perdoa."
     ],
+
+    "costumes": [
+        "Um costume bem paraense é tomar açaí com comida salgada, como peixe frito ou charque. Também é comum tomar tacacá no fim da tarde e conversar usando expressões como 'égua' e 'pai d'égua'.",
+        "Aqui no Pará, muita gente gosta de ir à feira cedo, tomar um tacacá no fim da tarde e reunir a família para comer açaí com peixe. São hábitos muito ligados ao rio, à comida e à conversa.",
+        "Entre os costumes paraenses estão valorizar a culinária local, usar expressões regionais no dia a dia e viver muito perto dos rios, das feiras e das festas populares, como o Círio de Nazaré."
+    ],
     
     "fome": [
         "Tá brocado, é? Arreda lá no Ver-o-Peso que tem peixe frito com açaí esperando por ti!",
