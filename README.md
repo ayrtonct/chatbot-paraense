@@ -1,56 +1,130 @@
 # Chatbot Regional Paraense 🌴🥥
 
-Um chatbot baseado em regras focado na cultura, turismo e linguajar do estado do Pará. O projeto atua como um "Assistente Turístico e Cultural Paraense", capaz de conversar informalmente, explicar expressões locais e dar dicas de culinária e turismo. 
+Um chatbot baseado em regras focado na cultura, turismo e linguajar do estado do Pará. O projeto atua como um "Assistente Turístico e Cultural Paraense", capaz de conversar informalmente, explicar expressões locais e dar dicas de culinária e turismo.
+
+Pode ser executado via **terminal** ou via **interface web** em `localhost:5000`.
 
 > O chatbot foi desenvolvido respeitando a cultura local, de forma educativa e sem o uso de caricaturas ou estereótipos pejorativos.
 
+---
+
+## Cobertura de Conteúdo
+
+### 💬 Expressões Regionais (15)
+`égua` · `pai d'égua` · `maninho` · `brocado` · `pitiú` · `leso` · `te manca` · `chibata` · `cuíra` · `arreda` · `reimoso` · `abestado` · `papoco` · `bubuia` · `simbora`
+
+### 🍽️ Comidas Típicas (5)
+| Prato | Palavras-chave |
+|---|---|
+| Pato no Tucupi | pato, pato no tucupi |
+| Tacacá | tacacá, tacacazeira, cuia |
+| Maniçoba | maniçoba, feijoada paraense |
+| Açaí com Peixe Frito | açaí, peixe frito |
+| Doce de Cupuaçu | cupuaçu, doce de cupuaçu |
+
+### 🗺️ Pontos Turísticos (5)
+| Destino | Palavras-chave |
+|---|---|
+| Ilha do Marajó | marajó, búfalo, cerâmica marajoara |
+| Ver-o-Peso | ver-o-peso, mercado de ferro, baía do Guajará |
+| Alter do Chão | alter do chão, tapajós, Santarém, Caribe amazônico |
+| FLONA de Caxiuanã | caxiuanã, flona, Ferreira Penna |
+| Círio de Nazaré | círio, nazaré, procissão |
+
+### ☀️ Outros Temas
+`clima` · `costumes` · `saudação` · `despedida` · `agradecimento`
+
+---
+
 ## Arquitetura e Funcionamento
 
-Este sistema é estritamente **baseado em regras**, construído apenas com Python nativo, sem utilização de modelos generativos (LLMs), machine learning ou bibliotecas complexas de NLP.
+Este sistema é estritamente **baseado em regras**, construído com Python e Flask, sem utilização de modelos generativos (LLMs), machine learning ou bibliotecas complexas de NLP.
 
-### Módulos do Sistema:
-- `main.py`: Entrypoint da aplicação, gerencia a interface gráfica (via terminal com cores ANSI), captura os inputs do usuário e orquestra o fluxo de dados (loop principal).
-- `preprocessamento.py`: Realiza a normalização textual do input do usuário. Remove acentuações usando a biblioteca `unicodedata`, converte para minúsculas, e remove pontuações excessivas com Expressões Regulares (`regex`), mitigando variações ortográficas simples.
-- `regras.py`: O "cérebro" do chatbot. Implementa um motor de regras com múltiplas condicionais e busca de padrões regex (priorizando intenções de forma estruturada).
-- `base_conhecimento.py`: Repositório de dados em formato de dicionário (JSON-like) contendo +15 expressões regionais, com significado, contexto de uso e variações.
-- `respostas.py`: Contém arrays de múltiplas respostas estáticas categorizadas por intenção, que são escolhidas de forma pseudoaleatória usando a biblioteca nativa `random`.
-- `fallback.py`: Módulo responsável por devolver respostas padronizadas quando as regras falham em detectar uma intenção reconhecível.
-- `logs.py`: Utilitário que grava todas as interações (data, input e output) em um arquivo `.txt`.
-- `utils.py`: Funções auxiliares, como banner ASCII e cores para o terminal.
+### Módulos do Sistema
 
-### Motor de Regras e Lógica
-O motor de regras funciona em uma **ordem de prioridade estrita**:
-1. **Prioridade 1 (Explicações):** Verifica se o usuário explicitamente pediu o significado de algo (ex: *"o que significa"*, *"o que é"*). Se sim, varre a base de conhecimento pela palavra adjacente e retorna o significado oficial.
-2. **Prioridade 2 (Uso Contextual):** Caso não seja uma pergunta de significado, o bot checa se o usuário utilizou gírias e expressões regionais na frase (ex: *"tô brocado"*). Ele então extrai a expressão e responde de acordo com a semântica da palavra.
-3. **Prioridade 3 (Intenções Gerais):** Se nenhuma expressão foi detectada, procura por intenções mais amplas como saudações, turismo, clima ou comida típica.
-4. **Prioridade 4 (Fallback):** Se o texto não casar com nenhum regex programado, uma resposta genérica (mas regionalizada) de incompreensão é disparada.
+| Arquivo | Responsabilidade |
+|---|---|
+| `main.py` | Entrypoint do modo terminal: loop de conversa, cores ANSI, orquestra o fluxo |
+| `server.py` | Servidor Flask: serve a interface web e expõe o endpoint `POST /chat` |
+| `preprocessamento.py` | Normalização textual: minúsculas, remoção de acentos e pontuação via `unicodedata` e regex |
+| `regras.py` | Motor de regras: aplica as 4 prioridades e decide qual resposta gerar |
+| `base_conhecimento.py` | Base de dados estruturada das 15 expressões regionais (termo, significado, contexto, variações) |
+| `respostas.py` | Banco de respostas pré-escritas por intenção, retornadas aleatoriamente via `random.choice()` |
+| `fallback.py` | Respostas genéricas regionalizadas para entradas não reconhecidas |
+| `logs.py` | Grava todas as interações em `historico_conversas.txt` com timestamp |
+| `utils.py` | Banner ASCII e constantes de cores ANSI para o terminal |
+| `templates/index.html` | Interface web do chat (HTML + CSS + JS puro, sem frameworks) |
+
+### Motor de Regras e Prioridades
+
+O motor de regras em `regras.py` avalia cada mensagem em **ordem de prioridade estrita**:
+
+**1 — Pedido de explicação de expressão regional**
+Detecta padrões como *"o que é"*, *"o que significa"*, *"explica"*. Se o texto também contém uma variação de expressão cadastrada em `base_conhecimento.py`, monta a resposta **dinamicamente** a partir dos campos `significado` e `contexto` do dicionário — sem resposta pré-escrita.
+
+**2 — Uso direto de expressão regional**
+Se o usuário empregou uma gíria ou expressão paraense na frase (ex: *"tô brocado"*), o bot reage de forma contextual — algumas expressões têm reações específicas (ex: `brocado` → resposta sobre fome), outras têm reação genérica de reconhecimento.
+
+**3 — Intenções gerais de conversa**
+Percorre o dicionário `PADROES_INTENCOES` em ordem, buscando correspondência regex. Intenções mais específicas (ex: `turismo_marajo`, `comida_tacaca`) ficam antes das genéricas (`turismo`, `comida_tipica`) para evitar que padrões amplos consumam mensagens que deveriam ter resposta detalhada. Chama `obter_resposta(intencao)` para retornar uma resposta aleatória.
+
+**4 — Fallback**
+Nenhuma regra anterior bateu: retorna uma resposta regionalizada de não entendimento via `obter_resposta_fallback()`.
+
+### As Duas Arquiteturas de Conhecimento
+
+O sistema usa abordagens distintas para diferentes tipos de conteúdo:
+
+**Dados estruturados** — expressões regionais (`base_conhecimento.py`)
+- Armazenadas com campos semânticos: `termo`, `significado`, `contexto`, `variacoes`
+- Respostas geradas dinamicamente; adicionar uma expressão não exige escrever respostas
+- Suporta detecção de variações ortográficas explícitas (`egua`, `eguah`, `eeegua`...)
+
+**Padrões + respostas pré-escritas** — comidas e turismo (`regras.py` + `respostas.py`)
+- Padrões regex detectam a intenção; respostas são listas de strings escolhidas aleatoriamente
+- Permite respostas mais detalhadas e naturais, escritas livremente
+- Não suporta a pergunta estruturada *"o que é X?"* — responde de forma informativa mas não explicativa
 
 ---
 
 > [!WARNING]
 > ## Falhas, Ambiguidades e Decisões de Projeto
 >
-> Por se tratar de um modelo de regras estáticas (e não uma IA Semântica/Generativa), este chatbot apresenta certas limitações intrínsecas:
-> 
-> *   **Ausência de Memória/Contexto:** O bot avalia frase por frase isoladamente. Se o usuário disser "o que é tacacá?" e depois perguntar "como eu faço para chegar lá?", o bot não saberá que "lá" se refere ao local onde se come tacacá.
-> *   **Dependência Estrita de Palavras-chave:** O bot busca por sequências de caracteres literais via expressões regulares. Se o usuário falar "estou necessitando ingerir alimentos" em vez de "tô com fome" ou "tô brocado", o sistema possivelmente acionará o *fallback*.
-> *   **Problemas com Ironia e Sarcasmo:** Uma frase como "que clima maravilhosamente frio" falada num dia de sol forte em Belém (40ºC) não será compreendida pelo bot como ironia. Ele detectará a palavra "clima" e "frio" e pode dar uma resposta conflitante.
-> *   **Conflito de Regras (Ambiguidade):** Frases que contêm múltiplas palavras-chave de diferentes intenções podem causar respostas inesperadas, prevalecendo a intenção que tiver maior hierarquia na condicional `if/else` estruturada.
-> 
-> **Exemplo de falha clássica em sistemas de regras:**
+> Por se tratar de um modelo de regras estáticas (e não uma IA semântica/generativa), este chatbot apresenta limitações intrínsecas:
+>
+> - **Ausência de memória/contexto:** O bot avalia cada frase isoladamente. Se o usuário disser "o que é tacacá?" e depois "como chego lá?", o bot não saberá que "lá" se refere ao local onde se come tacacá.
+> - **Dependência estrita de palavras-chave:** Se o usuário disser "estou necessitando ingerir alimentos" em vez de "tô com fome", o sistema acionará o fallback.
+> - **Colisões de padrão:** Palavras como `"pato"` (qualquer contexto), `"alter"` (do verbo alterar) e `"nazare"` (nome próprio) podem disparar intenções incorretas.
+> - **Ironia e negação não detectadas:** `"Eu odeio tacacá"` dispara a intenção de comida normalmente, pois o bot encontra a keyword `tacacá` e ignora o `"odeio"`.
+> - **Múltiplas intenções em uma frase:** `"quero comer tacacá no ver-o-peso"` só dispara a primeira intenção que bater, ignorando as demais.
+> - **Foco regional:** O enunciado previa 6 regiões; optou-se por cobrir apenas o Pará com maior profundidade. Essa é uma decisão de projeto assumida.
+>
+> **Exemplo de falha clássica:**
 > *Usuário:* "Eu odeio tacacá"
-> *Bot:* "Eita, falou de comida é comigo mesmo! Aqui a gente tem o Tacacá pra tomar no fim da tarde... É comida pai d'égua!"
-> *(O bot não entende a negação 'odeio', apenas encontra a keyword 'tacacá')*
+> *Bot:* "Eita, falou de comida é comigo mesmo! Aqui a gente tem o Tacacá pra tomar no fim da tarde..."
+> *(O bot detecta a keyword `tacacá` e ignora completamente a negação)*
+
+---
 
 ## Como Executar
 
-1. Certifique-se de ter o Python (3.x) instalado na sua máquina.
-2. Navegue até o diretório do projeto:
-   ```bash
-   cd chatbot_paraense
-   ```
-3. Execute o arquivo principal:
-   ```bash
-   python main.py
-   ```
-4. Para visualizar o histórico das conversas geradas no sistema de arquivos, abra `historico_conversas.txt`.
+**Pré-requisitos:** Python 3.7+ e Flask instalado.
+
+```bash
+pip install flask
+```
+
+### Modo terminal
+```bash
+python main.py
+```
+
+### Modo web
+```bash
+python server.py
+```
+Acesse `http://localhost:5000` no navegador.
+
+---
+
+O histórico de todas as conversas é salvo automaticamente em `historico_conversas.txt`.
